@@ -14,14 +14,17 @@ repeat(Src, N, Out) :-
     Out
   ).
 
-tile_(I, Barcode) :-
-  take(I, Barcode, Prefix),
+tile_(Prefix, Barcode) :-
   length(Barcode, N),
   repeat(Prefix, N, Tiled),
   Tiled == Barcode.
 
-tile(Barcode, I) :-
+tile(Barcode, Prefix) :-
   length(Barcode, N),
   between(1, N, I),
-  tile_(I, Barcode).
+  take(I, Barcode, Prefix),
+  tile_(Prefix, Barcode).
+
+main(Barcode, Result) :-
+  once(tile(Barcode, Result)).
 
