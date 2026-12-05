@@ -1,23 +1,50 @@
-(require '[clojure.string :as str])
+(require '[clojure.string :as str]
+         '[clojure.set :as set])
+
+(defmacro reduce* [coll init f]
+  `(reduce ~f ~init ~coll))
+
 
 (defn parse [token]
-  (def s (subs token 1 (dec (count token))))
+  (let [s (subs token 1 (dec (count token)))]
+    (cond
+      (= s "bksp") [:bksp]
+      (= s "oct") [:oct]
+      (str/includes? s "->") (->
+                              (conj
+                               (map parse-long (str/split s #"->"))
+                               :->)
+                              vec)
+      (str/starts-with? s "/") [:/ (parse-long (subs s 1))]
+      (str/starts-with? s "*") [:* (parse-long (subs s 1))]
+      :else [:append (parse-long s)])))
 
-  (cond
-    (= s "bksp") :bksp
-    (= s "oct") :oct
-    (str/includes? s "->") (->
-                            (conj
-                             (map parse-long (str/split s #"->"))
-                             :->)
-                            vec)
-    (str/starts-with? s "/") [:/ (parse-long (subs s 1))]
-    (str/starts-with? s "*") [:* (parse-long (subs s 1))]
-    :else (parse-long s)))
+
+(defn get-buttons []
+  (let [line (slurp "input")
+        tokens (str/split line #" ")]
+    (map parse tokens)))
+
+
+(defn press [[label a b] value]
+  (case label
+    :append (-> value (str a) parse-long)
+    :* (* value a)
+    :/ (quot value a)
+    :-> (-> value str (cons (map str [a b])) (->> (apply str/replace)) parse-long)
+    :oct (-> (Long/toString value 8) parse-long)
+    :bksp (quot value 10)))
+
 
 (defn -main []
-  (def line (slurp "input"))
-  (def tokens (str/split line #" "))
-  (map parse tokens))
-
-(-main)
+  (let [buttons (get-buttons)]
+    (->>
+     (reduce* (range 3)
+              #{0}
+              (fn [values _]
+                (->>
+                 (for [value values]
+                   (into #{} (map #(press %1 value)) buttons))
+                 (apply set/union)
+                 (set/union values))))
+     (apply +))))
