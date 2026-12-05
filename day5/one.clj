@@ -36,15 +36,19 @@
     :bksp (quot value 10)))
 
 
+(defn get-frontier [buttons values]
+  (->>
+   (for [value values]
+     (into #{} (map #(press %1 value)) buttons))
+   (apply set/union)
+   (set/union values)
+   (filter #(< %1 10000))
+   (set)))
+
+
 (defn -main []
   (let [buttons (get-buttons)]
     (->>
-     (reduce* (range 3)
-              #{0}
-              (fn [values _]
-                (->>
-                 (for [value values]
-                   (into #{} (map #(press %1 value)) buttons))
-                 (apply set/union)
-                 (set/union values))))
+     (reduce* (range 3) #{0}
+       (fn [values _] (get-frontier buttons values)))
      (apply +))))
