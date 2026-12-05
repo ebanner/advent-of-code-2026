@@ -46,14 +46,12 @@
    (set)))
 
 
-(defn expand [buttons values]
-  (let [frontier (get-frontier buttons values)]
-    (if (= frontier values)
-      values
-      (expand buttons frontier))))
-
-
 (defn -main []
   (let [buttons (get-buttons)]
-    (apply +
-      (expand buttons #{0}))))
+   (->>
+    (loop [values #{0}]
+      (let [frontier (get-frontier buttons values)]
+        (if (= frontier values)
+          values
+          (recur frontier))))
+    (apply +))))
