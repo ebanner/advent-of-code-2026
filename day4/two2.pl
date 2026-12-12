@@ -24,12 +24,15 @@ slice(D, Arr, P, Slice) :-
 
 main(Instructions, P) :-
   string_chars(Instructions, Chars),
+
   Arr =.. [arr|Chars],
+
   length(Chars, N),
+
   N1 is N - 1,
   between(1, N1, P),
-  P1 is P - 1,
 
+  P1 is P - 1,
   forall(
     between(0, P1, D),
     (slice(D, Arr, P, Slice), maplist(eq(_), Slice))
