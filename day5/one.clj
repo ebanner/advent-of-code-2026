@@ -32,7 +32,7 @@
     :* (* value a)
     :/ (quot value a)
     :-> (-> value str (cons (map str [a b])) (->> (apply str/replace)) parse-long)
-    :oct (-> (Long/toString value 8) parse-long)
+    :oct (-> value (Long/toString 8) parse-long)
     :bksp (quot value 10)))
 
 
