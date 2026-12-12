@@ -1,7 +1,7 @@
 (require '[clojure.string :as str]
          '[clojure.set :as set])
 
-(defmacro reduce* [coll init f]
+(defmacro reduce* [init coll f]
   `(reduce ~f ~init ~coll))
 
 
@@ -49,6 +49,6 @@
 (defn -main []
   (let [buttons (get-buttons)]
     (->>
-     (reduce* (range 3) #{0}
+     (reduce* #{0} (range 3)
        (fn [values _] (get-frontier buttons values)))
      (apply +))))
