@@ -53,3 +53,4 @@ init :-
   maplist(string_length, Prefixes, Lengths),
   sum_list(Lengths, Result),
   writeln(Result).
+
