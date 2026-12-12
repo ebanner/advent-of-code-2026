@@ -1,9 +1,6 @@
 (require '[clojure.string :as str]
          '[clojure.set :as set])
 
-(defmacro reduce* [coll init f]
-  `(reduce ~f ~init ~coll))
-
 
 (defn parse [token]
   (let [s (subs token 1 (dec (count token)))]
