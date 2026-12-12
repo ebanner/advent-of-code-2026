@@ -7,15 +7,7 @@ take(N, List, Prefix) :-
 
 repeat(Src, N, Out) :-
   length(Src, L), L > 0, N1 is N - 1,
-  findall(
-    X,
-    (
-      between(0, N1, I),
-      J is I mod L,
-      nth0(J, Src, X)
-    ),
-    Out
-  ).
+  findall(X, (between(0, N1, I), J is I mod L, nth0(J, Src, X)), Out).
 
 tile_(Prefix, Barcode) :-
   length(Barcode, N),
