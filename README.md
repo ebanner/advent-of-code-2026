@@ -1,6 +1,4 @@
-# advent-of-code-2026
-
-Languages
+# 🎄 advent-of-code-2026
 
 - Shell
 - APL/[JPL](https://ebanner.github.io/snippets/jpl/)
