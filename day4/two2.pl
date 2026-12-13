@@ -24,11 +24,9 @@ slice(D, Arr, P, Slice) :-
 
 main(Instructions, P) :-
   string_chars(Instructions, Chars),
-
   Arr =.. [arr|Chars],
 
   length(Chars, N),
-
   N1 is N - 1,
   between(1, N1, P),
 
